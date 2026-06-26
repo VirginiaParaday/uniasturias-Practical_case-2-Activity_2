@@ -112,8 +112,16 @@ spacy==3.8.7
 * [x] Incorporación de reglas mediante **EntityRuler**.
 * [x] Reconocimiento de normas jurídicas personalizadas.
 * [x] Reconocimiento de tipos de violencia.
-* [ ] Visualización de entidades con **displacy**.
-* [ ] Documentación final del proyecto.
+* [x] Visualización de entidades con **displacy**.
+* [x] Documentación final del proyecto.
+
+---
+
+## Visualización de entidades
+
+El proyecto utiliza **displacy**, la herramienta de visualización incluida en spaCy, para representar gráficamente las entidades reconocidas en los textos jurídicos.
+
+Al finalizar el procesamiento de los casos, la aplicación inicia un servidor web local y muestra en el navegador el primer texto jurídico con las entidades resaltadas mediante diferentes colores según su categoría. Esta visualización facilita la verificación del funcionamiento del reconocimiento de entidades y permite identificar de forma clara tanto las entidades detectadas automáticamente por spaCy como las incorporadas mediante **EntityRuler**.
 
 ---
 
@@ -130,4 +138,4 @@ spacy==3.8.7
 
 # Autor
 
-Proyecto desarrollado con fines académicos para la Especialización en Desarrollo de Software de **Uniasturias**.
+Proyecto desarrollado con fines académicos para la Especialización en Desarrollo de Software de **Uniasturias** por Carlos Mauricio Martinez Sarmiento".

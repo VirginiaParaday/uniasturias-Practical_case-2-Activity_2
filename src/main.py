@@ -4,6 +4,7 @@ from spacy.pipeline import EntityRuler
 
 from patterns import patterns
 
+from spacy import displacy
 
 def main():
 
@@ -55,6 +56,21 @@ def main():
 
         print()
 
+    # ==========================================
+    # Visualización de entidades con displacy
+    # ==========================================
+
+    print("=" * 60)
+    print("Abriendo visualización de entidades...")
+    print("=" * 60)
+
+    primer_caso = nlp(casos[0])
+
+    displacy.serve(
+        primer_caso,
+        style="ent",
+        port=5000
+    )
 
 if __name__ == "__main__":
     main()

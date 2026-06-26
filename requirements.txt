@@ -7,3 +7,6 @@ spacy==3.8.7 # pip install spacy==3.8.7
 
 # Si click no se instala: pip install click
 # Verificar click: pip show click
+
+# Instalacion del entorno virtual: py -3.12 -m venv venv
+# Activar el entorno virtual: venv\Scripts\activate
