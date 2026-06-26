@@ -16,12 +16,16 @@ practical_case_2_activity_2/
 ├── data/
 │   └── textos_juridicos.txt
 │
-├── src/
-│   └── main.py
+├── output/
+│   └── resultado.html
 │
-├── .gitignore
+├── src/
+│   ├── main.py
+│   └── patterns.py
+│
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── .gitignore
 ```
 
 ---

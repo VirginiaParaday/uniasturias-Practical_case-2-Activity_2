@@ -1,10 +1,11 @@
 from pathlib import Path
+import os
+
 import spacy
-from spacy.pipeline import EntityRuler
+from spacy import displacy
 
 from patterns import patterns
 
-from spacy import displacy
 
 def main():
 
@@ -13,25 +14,34 @@ def main():
     print("Reconocimiento de Entidades Nombradas (NER)")
     print("=" * 60)
 
-    # Cargar modelo en español
+    # ==========================================
+    # Cargar modelo de spaCy
+    # ==========================================
+
     nlp = spacy.load("es_core_news_md")
 
-    # Crear EntityRuler
+    # Agregar EntityRuler
     ruler = nlp.add_pipe("entity_ruler", before="ner")
-
-    # Agregar patrones personalizados
     ruler.add_patterns(patterns)
 
-    # Leer archivo de textos jurídicos
+    # ==========================================
+    # Leer textos jurídicos
+    # ==========================================
+
     ruta = Path("data/textos_juridicos.txt")
     texto = ruta.read_text(encoding="utf-8")
 
-    # Separar cada caso
     casos = texto.split("\n\n")
 
     print(f"\nSe cargaron {len(casos)} textos jurídicos.\n")
 
+    # Lista de documentos para displacy
+    documentos = []
+
+    # ==========================================
     # Procesar cada caso
+    # ==========================================
+
     for i, caso in enumerate(casos, start=1):
 
         print("=" * 60)
@@ -39,38 +49,62 @@ def main():
         print("=" * 60)
 
         print(caso)
+        print()
 
-        # Procesar texto
         doc = nlp(caso)
 
-        print("\nEntidades encontradas:")
+        documentos.append(doc)
+
+        print("Entidades encontradas:\n")
 
         if doc.ents:
 
             for entidad in doc.ents:
+
                 print(f"• {entidad.text}")
                 print(f"  Tipo: {entidad.label_}\n")
 
         else:
+
             print("No se encontraron entidades.")
 
         print()
 
     # ==========================================
-    # Visualización de entidades con displacy
+    # Generar visualización HTML
     # ==========================================
 
     print("=" * 60)
-    print("Abriendo visualización de entidades...")
+    print("Generando visualización HTML...")
     print("=" * 60)
 
-    primer_caso = nlp(casos[0])
-
-    displacy.serve(
-        primer_caso,
+    html = displacy.render(
+        documentos,
         style="ent",
-        port=5000
+        page=True
     )
+
+    # Crear carpeta output
+    output = Path("output")
+    output.mkdir(exist_ok=True)
+
+    archivo_html = output / "resultado.html"
+
+    archivo_html.write_text(
+        html,
+        encoding="utf-8"
+    )
+
+    print("\nVisualización creada correctamente.")
+
+    # Abrir automáticamente el navegador
+    os.startfile(archivo_html)
+
+    print("\n" + "=" * 60)
+    print("Proyecto finalizado correctamente.")
+    print(f"Visualización disponible en: {archivo_html}")
+    print("=" * 60)
+
 
 if __name__ == "__main__":
     main()
